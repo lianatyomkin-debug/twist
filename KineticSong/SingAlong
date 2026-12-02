@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" type="text/css" href="styles.css">
+  <title>Sing Along</title>
+</head>
+
+<body id="Songbody">
+
+   <audio id="songAudio" controls src="pic/countryroad.mp3" autoplay></audio>
+
+     <h1 class="lyric-line" data-time="0">Country road  カントリー・ロード</h1>
+     <h1 class="lyric-line" data-time="4">Kono michi  この道 ず</h1>
+     <h1 class="lyric-line" data-time="7">zutto  っと</h1>
+     <h1 class="lyric-line" data-time="11">yukeba  ゆけば</h1>
+     <h1 class="lyric-line" data-time="15">Ano machi ni  あの街に</h1>
+     <h1 class="lyric-line" data-time="19">tsuzuiteru  つづいてる</h1>
+     <h1 class="lyric-line" data-time="23">Ki ga suru  気がする</h1>
+     <h1 class="lyric-line" data-time="26">country road  カントリー・ロード</h1>
+        <h1 class="lyric-line" data-time="33"> </h1>
+
+    <div class="scene-slide" data-time="40" data-end="46">
+        <img src="pic/whisperoftheheart2.jpg" alt="">
+        <h2>Hitori bocchi osorezu ni</h2>
+    </div>
+
+  <div class="scene-slide" data-time="46" data-end="52.5">
+    <img src="pic/whisperoftheheart3.jpg" alt="">
+    <h2>Ikiyou to yumemiteta</h2>
+  </div>
+
+   <div class="scene-slide" data-time="52.5" data-end="59.5">
+    <img src="pic/whisperoftheheart4.jpg" alt="">
+    <h2>Samishisa oshikomete</h2>
+  </div>
+
+   <div class="scene-slide" data-time="59.5" data-end="64">
+    <img src="pic/whisperoftheheart5.jpg" alt="">
+    <h2>Tsuyoi jibun o mamotteiko</h2>
+  </div>
+
+  <img id="verse2Anim" src="pic/1-Photoroom.png" data-time="64" data-end="91" alt="">
+
+  <h1 class="verse2-lyric from-left-bottom" data-time="64" data-end="68">Country road  カントリー・ロード</h1>
+  <h1 class="verse2-lyric from-right-top" data-time="68" data-end="71">Kono michi  この道 ず</h1>
+  <h1 class="verse2-lyric from-left-bottom" data-time="71" data-end="74">zutto  っと</h1>
+  <h1 class="verse2-lyric from-right-top" data-time="74" data-end="77">yukeba  ゆけば</h1>
+  <h1 class="verse2-lyric from-left-bottom" data-time="77" data-end="80.5">Ano machi ni  あの街に</h1>
+  <h1 class="verse2-lyric from-right-top" data-time="80.5" data-end="84">tsuzuiteru  つづいてる</h1>
+  <h1 class="verse2-lyric from-left-bottom" data-time="84" data-end="87">Ki ga suru  気がする</h1>
+  <h1 class="verse2-lyric from-right-top" data-time="87" data-end="91">country road  カントリー・ロード</h1>
+
+  
+  <div class="Countinue" data-time="95" data-end="267">
+        <img src="pic/shizoku.jpg" alt="">
+    </div>
+
+
+
+<script>
+  const audio = document.getElementById('songAudio');
+  const lines = document.querySelectorAll('.lyric-line');
+  const scenes = document.querySelectorAll('.scene-slide');
+  const verse2Lyrics = document.querySelectorAll('.verse2-lyric');
+  const continueEnd = document.querySelectorAll('.Countinue');
+
+  function syncElements(elements, currentTime, fadeOutBuffer = 0) {
+    let activeIndex = -1;
+
+    elements.forEach((el, index) => {
+      const startTime = parseFloat(el.getAttribute('data-time'));
+      const endTime = parseFloat(el.getAttribute('data-end'));
+
+      if (currentTime >= startTime && (!endTime || currentTime < (endTime - fadeOutBuffer))) {
+        activeIndex = index;
+      }
+    });
+
+    elements.forEach((el, index) => {
+      el.classList.toggle('active', index === activeIndex);
+    });
+  }
+
+  const animImg = document.getElementById('verse2Anim');
+  const animFrames = [
+    'pic/2-Photoroom.png', 'pic/3-Photoroom.png', 'pic/4-Photoroom.png',
+    'pic/5-Photoroom.png', 'pic/6-Photoroom.png', 'pic/7-Photoroom.png',
+    'pic/8-Photoroom.png', 'pic/9-Photoroom.png', 'pic/10-Photoroom.png',
+    'pic/11-Photoroom.png', 'pic/12-Photoroom.png', 'pic/13-Photoroom.png'
+  ];
+
+  let frameIndex = 0;
+  let animTimer = null;
+
+  audio.addEventListener('timeupdate', () => {
+    const t = audio.currentTime;
+
+    syncElements(lines, t);
+    syncElements(scenes, t);
+    syncElements(verse2Lyrics, t, 0.5);
+    syncElements(continueEnd, t);
+
+    const start = parseFloat(animImg.getAttribute('data-time'));
+    const end = parseFloat(animImg.getAttribute('data-end'));
+
+    if (t >= start && t < end) {
+      animImg.classList.add('active');
+
+      if (!animTimer) {
+        animTimer = setInterval(() => {
+          frameIndex = (frameIndex + 1) % animFrames.length;
+          animImg.src = animFrames[frameIndex];
+        }, 300);
+      }
+    } else {
+      animImg.classList.remove('active');
+
+      if (animTimer) {
+        clearInterval(animTimer);
+        animTimer = null;
+        frameIndex = 0;
+        animImg.src = animFrames[0];
+      }
+    }
+  });
+
+  audio.addEventListener('ended', () => {
+    lines.forEach((el) => el.classList.remove('active'));
+    scenes.forEach((el) => el.classList.remove('active'));
+    verse2Lyrics.forEach((el) => el.classList.remove('active'));
+    continueEnd.forEach((el) => el.classList.remove('active'));
+  });
+</script>
+
+</body>
+</html>
