@@ -51,3 +51,207 @@ body {
     font-family: "comic sans ms";
 
 }
+
+/* The Song Page */
+
+#Songbody {
+    background-image: url("pic/whisperoftheheart1.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;    
+    opacity: 0;
+    animation: fadeInScreen 5s ease-in-out forwards;
+    font-family: "Viga", "M PLUS Rounded 1c", sans-serif;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+}
+
+@keyframes fadeInScreen {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+
+}
+
+.lyric-line {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -40%);
+  margin: 0;
+  width: 90%;
+
+  color: white;
+  font-size: 3.5rem;
+  text-align: center;
+  text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7);
+
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s ease, transform 0.6s ease, visibility 0.6s;
+}
+
+.lyric-line.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50%);
+}
+
+.scene-slide {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 85%;
+  max-width: 1100px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem; /* Space between picture and text */
+
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.8s ease, visibility 0.8s;
+}
+
+.scene-slide.active {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Picture on the left */
+.scene-slide img {
+  width: 45%;
+  max-height: 60vh;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.scene-slide.active img {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Text to the right of the picture */
+.scene-slide h2 {
+  width: 55%;
+  margin: 0;
+  color: white;
+  font-size: 2.8rem;
+  text-align: left;
+  text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7);
+
+  opacity: 0;
+  transform: translateX(20px);
+  /* 0.3s delay lets the picture appear slightly before the text */
+  transition: opacity 0.8s ease 0.3s, transform 0.8s ease 0.3s;
+}
+
+.scene-slide.active h2 {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.MiddleofSong {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    width: 90%;
+    
+    color: white;
+    font-size: 3.5rem;
+    text-align: center;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7);
+}
+
+#verse2Anim {
+  position: fixed;
+  top: 50%;
+  left: 25%; /* Left side, or use 50% for dead center */
+  transform: translate(-50%, -50%);
+  width: 50%;
+  max-height: 70vh;
+  object-fit: cover;
+  border-radius: 16px;
+
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.8s ease, visibility 0.8s;
+}
+
+#verse2Anim.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.verse2-lyric {
+  position: fixed;
+  top: 50%;
+  left: 72%;
+  margin: 0;
+  width: 45%;
+  color: rgb(154, 253, 250);
+  -webkit-text-stroke: 2px rgb(251, 170, 41);
+  font-size: 3.2rem;
+  text-align: center;
+  text-shadow: 2px 2px 10px rgb(255, 255, 255);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 10;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), 
+              opacity 0.5s ease, 
+              visibility 0.5s ease;
+}
+
+.verse2-lyric.from-left-bottom {
+  transform: translate(calc(-50% - 100vw), -50%);
+}
+
+.verse2-lyric.from-right-top {
+  transform: translate(calc(-50% + 100vw), -50%);
+}
+
+.verse2-lyric.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50%);
+}
+
+.Countinue {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  column-count: 1; /* Overrides your global 3-column div rule */
+  z-index: 20;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.Countinue.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.Countinue img {
+  max-width: 80vw;
+  max-height: 75vh;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
