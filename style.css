@@ -1,0 +1,428 @@
+/* ===== משתני צבע ===== */
+:root {
+  --kraft: #b48a62;
+  --cream: #fdf6e3;
+  --line: #cfe0ee;
+  --margin-line: #f3a6b8;
+  --ink: #4a3428;
+  --pen: #2f4a9c;          /* כחול של עט כדורי */
+  --pink: #ff5c9a;
+  --pink-dark: #d6336c;
+  --success: #0b6b3a;
+  --fail: #b00020;
+  --hand: "Gveret Levin", "Varela Round", cursive;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 24px 16px;
+  font-family: "Varela Round", "Arial Rounded MT Bold", Arial, sans-serif;
+  color: var(--ink);
+  line-height: 1.6;
+  /* שולחן בצבע נייר קראפט */
+  background-color: var(--kraft);
+  background-image: radial-gradient(rgba(74, 52, 40, 0.12) 1px, transparent 1px);
+  background-size: 7px 7px;
+}
+
+.sprite { position: absolute; }
+
+/* ===== הדף: דף מחברת שורות שמונח על השולחן ===== */
+.page {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 250px;
+  column-gap: 24px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 28px 44px 56px 28px;
+  background-color: var(--cream);
+  background-image:
+    linear-gradient(90deg, transparent calc(100% - 28px), var(--margin-line) calc(100% - 28px), var(--margin-line) calc(100% - 26px), transparent calc(100% - 26px)),
+    linear-gradient(var(--line) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 32px;
+  border-radius: 4px;
+  box-shadow: 0 12px 30px rgba(50, 30, 15, 0.45);
+}
+
+.header { grid-column: 1; position: relative; margin-bottom: 28px; }
+.layout { grid-column: 1; }
+
+/* ===== חתיכת נייר =====
+   הרקע מצויר בשכבה נפרדת מאחורי הטקסט, עם קצוות קרועים וצל. */
+.paper {
+  position: relative;
+  z-index: 0;
+  background: none;
+  border: none;
+  transform: rotate(var(--tilt, 0deg));
+}
+.paper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--paper, #fffdf8);
+  filter: url(#torn) drop-shadow(2px 3px 3px rgba(74, 52, 40, 0.3));
+}
+
+/* נייר דבק מעל חתיכת נייר */
+.label::before,
+.item-card::before,
+.result::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 62px;
+  height: 20px;
+  margin-left: -31px;
+  background: var(--tape, #ffc9dc);
+  opacity: 0.85;
+  transform: rotate(-4deg);
+}
+
+/* ===== כותרת ===== */
+.date-tag {
+  --paper: #ffe3ee;
+  --tilt: 1.5deg;
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 2px 16px;
+  font-family: var(--hand);
+  font-size: 1.3rem;
+}
+
+.title {
+  --tilt: -1deg;
+  display: table;
+  margin: 0 0 16px;
+  padding: 8px 22px 4px;
+  font-family: var(--hand);
+  font-size: clamp(2rem, 4.6vw, 3.4rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--pink-dark);
+}
+
+.intro {
+  --paper: #fff8c9;      /* פתק צהוב */
+  --tilt: 0.6deg;
+  max-width: 600px;
+  margin: 0;
+  padding: 12px 18px;
+  font-size: 1.05rem;
+}
+.intro span { color: var(--pink-dark); font-weight: bold; }
+
+.label {
+  --tilt: -2deg;
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 4px 22px;
+  font-size: 1.35rem;
+}
+
+.hint {
+  margin: 0 0 18px;
+  font-family: var(--hand);
+  font-size: 1.25rem;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.motion-toggle {
+  --paper: #d9ecff;
+  --tilt: -3deg;
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 8px 16px;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+.motion-toggle:hover { --paper: #c3defc; }
+
+/* ===== קשקושים בעט ===== */
+.doodle {
+  width: 48px;
+  height: 48px;
+  fill: none;
+  stroke: var(--pen);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: url(#wobble);
+  overflow: visible;
+}
+
+.deco { position: absolute; pointer-events: none; }
+.deco-star { left: 210px; top: 6px; width: 40px; height: 40px; stroke: #e0a100; animation: wiggle 3s ease-in-out infinite; }
+.deco-heart { left: 30%; bottom: 4px; width: 36px; height: 36px; stroke: var(--pink); animation: wiggle 3.6s ease-in-out infinite reverse; }
+.deco-squiggle { position: static; display: block; width: 150px; height: 36px; margin: 6px auto 0; stroke: var(--pink); }
+
+/* ===== מבנה המסך ===== */
+.layout {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 36px;
+  align-items: start;
+}
+
+/* ===== כרטיסיות חפצים: פתקים עם קשקוש ===== */
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 26px 18px;
+  padding-top: 8px;
+}
+
+.item-card {
+  --tape: var(--card-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 18px 10px 12px;
+  font: inherit;
+  color: var(--ink);
+  text-align: center;
+  cursor: pointer;
+  animation: float 3.2s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+.item-card:nth-child(odd) { --tilt: -2deg; }
+.item-card:nth-child(even) { --tilt: 1.5deg; }
+.item-card:nth-child(3n) { --tilt: 3deg; }
+
+.item-card:hover,
+.item-card:focus-visible { --paper: #fff0f6; outline: none; }
+.item-card:focus-visible .item-name { text-decoration: underline wavy var(--pink); }
+.item-card:disabled { cursor: not-allowed; opacity: 0.5; animation: none; }
+
+/* כתם של מרקר מאחורי הקשקוש */
+.item-icon {
+  display: grid;
+  place-items: center;
+  width: 70px;
+  height: 62px;
+  background: var(--card-color);
+  border-radius: 58% 42% 55% 45% / 48% 60% 40% 52%;
+}
+.item-name { font-weight: bold; font-size: 1.05rem; color: var(--pink-dark); }
+.item-desc { font-family: var(--hand); font-size: 1.15rem; line-height: 1.15; color: var(--ink); }
+
+/* ===== התיק ===== */
+.bag {
+  position: relative;
+  container-type: inline-size;
+  max-width: 440px;
+  margin: 0 auto;
+  animation: swing 4.5s ease-in-out infinite;
+  transform-origin: top center;
+}
+.bag-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(4px 8px 8px rgba(74, 52, 40, 0.35));
+}
+
+/* מיקום הכיס השקוף בתוך תמונת התיק (באחוזים מגודל התמונה) */
+.bag-window {
+  position: absolute;
+  top: 57%;
+  left: 14%;
+  width: 72%;
+  height: 31%;
+  display: grid;
+  place-items: center;
+  font-size: 4.2cqw;   /* הטקסט גדל וקטן יחד עם התיק */
+}
+
+.bag-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.6cqw 1.4cqw;
+  justify-content: center;
+  align-content: center;
+}
+
+/* חפץ בתוך התיק: מדבקה קטנה */
+.bag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  padding: 0.2em 0.6em 0.2em 0.5em;
+  font: inherit;
+  color: var(--ink);
+  background: #fffdf8;
+  border: 2px solid var(--card-color);
+  border-radius: 12px 4px 10px 5px;
+  box-shadow: 1px 2px 2px rgba(74, 52, 40, 0.3);
+  cursor: pointer;
+  animation: pop 0.3s ease-out;
+}
+.bag-chip:nth-child(odd) { rotate: -3deg; }
+.bag-chip:nth-child(even) { rotate: 2deg; }
+.bag-chip .doodle { width: 1.6em; height: 1.6em; stroke-width: 3; filter: none; }
+.bag-chip:hover,
+.bag-chip:focus-visible { border-color: var(--pink); outline: none; }
+.bag-chip:disabled { cursor: default; }
+
+.bag-empty {
+  margin: 0;
+  font-family: var(--hand);
+  font-size: 1.8em;
+  color: #9c5a72;
+}
+
+.bag-count {
+  --paper: #fff8c9;
+  --tilt: 1deg;
+  display: table;
+  margin: 22px auto 18px;
+  padding: 6px 20px;
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+.bag-count.full { --paper: #ffd3e2; color: #a01d4c; }
+
+/* ===== כפתורים: רצועות נייר ===== */
+.btn {
+  display: block;
+  width: 100%;
+  padding: 14px 18px;
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+.btn-go { --paper: var(--pink-dark); --tilt: -1deg; color: #fff; }
+.btn-go:hover { --paper: #b9265a; }
+.btn-retry { --paper: #fffdf8; --tilt: 1deg; margin-top: 18px; color: var(--ink); }
+.btn-retry:hover { --paper: #ffe3ee; }
+
+.btn:focus-visible,
+.motion-toggle:focus-visible {
+  outline: 3px dashed var(--pen);
+  outline-offset: 5px;
+}
+
+/* ===== הודעת התוצאה – צבע בולט וקונטרסטי ===== */
+.result {
+  --tilt: -1deg;
+  --tape: #fff8c9;
+  margin-top: 8px;
+  padding: 22px 22px 18px;
+  color: #fff;
+  font-size: 1.05rem;
+  animation: pop 0.35s ease-out;
+}
+.result.success { --paper: var(--success); }
+.result.fail { --paper: var(--fail); }
+.result h3 { margin: 0 0 6px; font-size: 1.45rem; }
+.result p { margin: 0; }
+.result ul { margin: 8px 0 0; padding-right: 20px; }
+
+[hidden] { display: none !important; }
+
+/* ===== הסטודנטית בצד ===== */
+.girl-side {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: start;
+  position: sticky;
+  top: 16px;
+  padding-top: 70px;
+  text-align: center;
+}
+.girl {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(3px 6px 5px rgba(74, 52, 40, 0.35));
+  animation: sway 5s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+.girl-bubble {
+  --paper: #fff;
+  --tilt: -5deg;
+  display: inline-block;
+  margin: 0 0 4px;
+  padding: 4px 18px;
+  font-family: var(--hand);
+  font-size: 1.5rem;
+  color: var(--pink-dark);
+}
+
+/* ===== תנועה ===== */
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(var(--tilt, 0deg)); }
+  50% { transform: translateY(-6px) rotate(calc(var(--tilt, 0deg) + 1.5deg)); }
+}
+@keyframes swing {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50% { transform: rotate(1.5deg); }
+}
+@keyframes sway {
+  0%, 100% { transform: rotate(-1.2deg); }
+  50% { transform: rotate(1.2deg); }
+}
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-10deg) scale(1); }
+  50% { transform: rotate(10deg) scale(1.12); }
+}
+@keyframes pop {
+  from { scale: 0.6; opacity: 0; }
+  to { scale: 1; opacity: 1; }
+}
+
+/* עצירת התנועה – בכפתור, או לפי הגדרת המכשיר */
+body.motion-paused * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; }
+}
+
+/* ===== מסכים בינוניים: התיק יורד מתחת לחפצים ===== */
+@media (max-width: 1050px) {
+  .layout { grid-template-columns: 1fr; }
+}
+
+/* ===== מסכים קטנים: רואים רק את הפנים של הסטודנטית, ליד הכותרת ===== */
+@media (max-width: 760px) {
+  body { padding: 10px 6px; }
+  .page { display: block; padding: 18px 34px 40px 14px; }
+  .header { padding-left: 118px; min-height: 150px; }
+  .motion-toggle { position: static; display: block; margin-bottom: 14px; }
+  .deco-star, .deco-heart, .deco-squiggle, .girl-bubble { display: none; }
+
+  .girl-side {
+    position: absolute;
+    top: 14px;
+    left: 8px;
+    width: 112px;
+    padding: 0;
+  }
+  .girl-frame {
+    position: relative;
+    height: 138px;
+    overflow: hidden;
+    rotate: -4deg;
+  }
+  .girl {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 240px;
+    max-width: none;
+    translate: -45% 0;
+    animation: none;
+  }
+
+  .items-grid { grid-template-columns: repeat(2, 1fr); }
+}

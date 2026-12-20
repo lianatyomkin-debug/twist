@@ -1,52 +1,163 @@
 <!DOCTYPE html>
-<html>
+<html lang="he" dir="rtl">
 <head>
-   <link rel="stylesheet" type="text/css" href="styles.css">
-<title>Liana Protfilio</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>יום המבחן – מה אני חייב לקחת היום???</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gveret+Levin&family=Varela+Round&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-<div>
-    <p><h1>Protfilio</h1></p>
-</div>
-<!--UNTIL NOW- HEADER-->
 
-<table align="center">
-<div>
-    <tr style="text-align: left;">
+  <!-- ספריית הקשקושים: כל אייקון מצויר כאן פעם אחת ומשמש בדף דרך <use> -->
+  <svg class="sprite" aria-hidden="true" width="0" height="0">
+    <defs>
+      <!-- קצוות קרועים לחתיכות הנייר -->
+      <filter id="torn" x="-5%" y="-10%" width="110%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="4" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="7"/>
+      </filter>
+      <!-- קו רועד, כמו ציור בעט -->
+      <filter id="wobble">
+        <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="8" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.6"/>
+      </filter>
+    </defs>
 
-        <th><h2>Assigments</h2></th>
-        <th><h2>Insperation</h2></th>
-        <th><h2>Links used</h2></th>
+    <symbol id="i-studentCard" viewBox="0 0 48 48">
+      <rect x="5" y="11" width="38" height="26" rx="4"/>
+      <circle cx="16" cy="21" r="4"/>
+      <path d="M9 32 q7-8 14 0"/>
+      <path d="M28 19 h10 M28 25 h10 M28 31 h6"/>
+    </symbol>
+    <symbol id="i-pen" viewBox="0 0 48 48">
+      <path d="M33 5 l10 10 -22 22 -12 3 2-13 z"/>
+      <path d="M28 10 l10 10 M11 28 l9 9"/>
+      <path d="M5 44 q4-4 8 0 t8 0 t8 0"/>
+    </symbol>
+    <symbol id="i-cheatSheet" viewBox="0 0 48 48">
+      <path d="M11 5 h19 l8 8 v30 h-27 z"/>
+      <path d="M30 5 v8 h8"/>
+      <path d="M16 19 h10 M16 25 h17 M16 31 h17 M16 37 h9"/>
+      <path d="M30 34 l2 4 4 0 -3 3 1 4 -4-2"/>
+    </symbol>
+    <symbol id="i-calmDrops" viewBox="0 0 48 48">
+      <path d="M24 5 C16 17 11 24 11 31 a13 13 0 0 0 26 0 C37 24 32 17 24 5 z"/>
+      <path d="M19 33 q5 5 10 0"/>
+      <path d="M19 27 v1 M29 27 v1"/>
+      <path d="M40 10 v6 M37 13 h6 M6 14 v4 M4 16 h4"/>
+    </symbol>
+    <symbol id="i-food" viewBox="0 0 48 48">
+      <path d="M15 22 c-8-4 -13 7 -8 15 c3 5 6 3 8 2 c2 1 5 3 8-2 c5-8 0-19 -8-15 z"/>
+      <path d="M15 21 q0-5 3-8 M16 15 q5-4 8 0 q-4 3 -8 0"/>
+      <path d="M32 9 h8 v5 l3 5 v24 h-14 v-24 l3-5 z"/>
+      <path d="M29 29 q3.5-3 7 0 t7 0"/>
+    </symbol>
+    <symbol id="i-textbook" viewBox="0 0 48 48">
+      <path d="M6 32 h32 v9 h-32 z M10 23 h32 v9 h-32 z M5 14 h32 v9 h-32 z"/>
+      <path d="M12 14 v9 M36 23 v9 M13 32 v9"/>
+      <path d="M18 18.5 h12 M17 27.5 h12 M20 36.5 h12"/>
+    </symbol>
+    <symbol id="i-notebook" viewBox="0 0 48 48">
+      <rect x="12" y="5" width="28" height="38" rx="3"/>
+      <path d="M8 11 h8 M8 18 h8 M8 25 h8 M8 32 h8 M8 39 h8"/>
+      <rect x="21" y="12" width="14" height="9" rx="1"/>
+      <path d="M24 16.5 h8"/>
+    </symbol>
+    <symbol id="i-pencilCase" viewBox="0 0 48 48">
+      <rect x="4" y="15" width="40" height="20" rx="10"/>
+      <path d="M10 22 h28" stroke-dasharray="3 3"/>
+      <path d="M38 22 l4 5 M42 27 v3"/>
+      <path d="M22 30 c-3-3 1-5 2-2 c1-3 5-1 2 2 l-2 2 z"/>
+    </symbol>
+    <symbol id="i-pencil" viewBox="0 0 48 48">
+      <path d="M8 34 l-3 9 9-3 28-28 -6-6 z"/>
+      <path d="M8 34 l6 6 M31 11 l6 6 M34 8 l6 6"/>
+      <path d="M6.5 40.5 l1.5 1.5"/>
+    </symbol>
+    <symbol id="i-diary" viewBox="0 0 48 48">
+      <rect x="10" y="5" width="28" height="36" rx="3"/>
+      <path d="M16 5 v36"/>
+      <path d="M27 26 c-6-5 0-10 2-5 c2-5 8 0 2 5 l-2 2 z"/>
+      <path d="M38 20 h4 v6 h-4"/>
+      <path d="M22 41 v5 l2.5-2 2.5 2 v-5"/>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 48 48">
+      <path d="M24 5 l5 13 14 1 -11 9 4 14 -12-8 -12 8 4-14 -11-9 14-1 z"/>
+    </symbol>
+    <symbol id="i-heart" viewBox="0 0 48 48">
+      <path d="M24 41 C6 28 6 12 16 10 c5-1 7 3 8 6 c1-3 3-7 8-6 c10 2 10 18 -8 31 z"/>
+    </symbol>
+    <symbol id="i-squiggle" viewBox="0 0 96 24">
+      <path d="M4 12 q8-12 16 0 t16 0 t16 0 t16 0 t16 0"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 48 48">
+      <path d="M42 10 C30 8 14 16 10 36"/>
+      <path d="M4 26 l6 11 10-7"/>
+    </symbol>
+  </svg>
 
-    </tr>
-        <td style="text-align: left; vertical-align:top"><ul>
-            <li><a href="hello-world/index.html" target="_blank"><h3>First assigment- Hello World!</h3></a></li>
-            <li><a href="Name-your-own-Adventure/Targil2.html" target="_blank"><h3>Second assigment- Name your own adventure</h3></a></li>
-            <li><a href="index.html"><h3>Third assigment- Protfilio</h3></a></li>
-            <li><a href="Poem/index.html"><h3>Forth assigment- Kinetic Song</h3></a></li>
-        </ul></td>
+  <div class="page">
 
-        <td style="text-align: left; vertical-align:top"><ul>
-            <li><a href="https://sites.google.com/site/amirimrishonlezion" target="_blank"><h3>My high-school teacher</h3></a></li>
-            <li><a href="https://danielam-media.github.io/twist/" target="_blank"><h3>Daniellas' site</h3></a></li>
-            <li><a href="https://www.google.com/search?q=ponyo&oq=ponyo&gs_lcrp=EgZjaHJvbWUqCggAEAAY4wIYgAQyCggAEAAY4wIYgAQyBwgBEC4YgAQyCggCEAAYgAQYtAcyBwgDEAAYgAQyBwgEEAAYgAQyBwgFEAAYgAQyBwgGEAAYgAQyBggHEEUYPNIBCDExNjBqMGo3qAIAsAIA&sourceid=chrome&source=chrome.ob&ie=UTF-8" target="_blank"><h3>Ghiblis' film "Ponyo"</h3></a></li>
-             <img style="width: 250px; height: 250px;" src= "pic\shizoku.jpg" alt="Shizoku" text="My insperation"></image>
-        </ul></td>
-   
-        <td style="text-align: left; vertical-align:top"><ul>
-            <li><a href="https://www.w3schools.com/" target="_blank"><h3>W3Schools.com</h3></a></li>
-            <li><a href="https://netninja.dev/" target="_blank"><h3>Net Ninja</h3></a></li>
-            <li><a href="https://moodle.tau.ac.il/course/view.php?id=851830601" target="_blank"><h3>Course site</h3></a></li>
-            <li><a href="https://www.youtube.com/watch?v=yXQViqx6GMY" target="_blank"><h3>Cheerful music</h3></a></li>
-            <li><a href="https://www.vins.co.il/game/pyromasters" target="_blank"><h3>Somebody plz play with me</h3></a></li>
-            <div class="special"></div>
-        </ul></td>
-    </tr>
-</div>
+    <!-- כותרת, סיפור פתיחה וכפתור עצירת התנועה -->
+    <header class="header">
+      <button id="motionToggle" class="paper motion-toggle" type="button" aria-pressed="false">⏸ לעצור את התנועה</button>
+      <p class="paper date-tag">יומני היקר, 07:42 בבוקר!!</p>
+      <h1 class="paper title">יום המבחן – מה אני חייב לקחת היום???</h1>
+      <p class="paper intro">
+        התעוררתי עכשיו וקלטתי שלא ארגנתי כלום למבחן!
+        יש לי מקום בתיק רק ל־<span id="limitText"></span> חפצים –
+        אם אשכח משהו חשוב, אני נכשלת. מה לוקחים?!
+      </p>
+      <svg class="doodle deco deco-star"><use href="#i-star"/></svg>
+      <svg class="doodle deco deco-heart"><use href="#i-heart"/></svg>
+    </header>
 
-</table>
-<!--UNTIL NOW- TABLE OF THE CONTENT-->
+    <!-- הסטודנטית: מדבקה גדולה בצד הדף -->
+    <aside class="girl-side" aria-hidden="true">
+      <p class="paper girl-bubble">אין לי זמןןן!</p>
+      <div class="girl-frame">
+        <img class="girl" src="girl.png" alt="">
+      </div>
+      <svg class="doodle deco deco-squiggle"><use href="#i-squiggle"/></svg>
+    </aside>
 
+    <main class="layout">
+
+      <!-- אזור החפצים הזמינים -->
+      <section class="items-area" aria-labelledby="itemsTitle">
+        <h2 id="itemsTitle" class="paper label">החפצים על השולחן</h2>
+        <p class="hint">לחיצה על חפץ מכניסה אותו לתיק.</p>
+        <div id="itemsGrid" class="items-grid"></div>
+      </section>
+
+      <!-- אזור התיק -->
+      <section class="bag-area" aria-labelledby="bagTitle">
+        <h2 id="bagTitle" class="paper label">התיק שלי</h2>
+        <p class="hint">התחרטת? לחיצה על חפץ בתיק מחזירה אותו לשולחן.</p>
+
+        <div class="bag">
+          <img class="bag-photo" src="bag.png" alt="תיק צד מעור חום עם כיס שקוף">
+          <!-- הכיס השקוף של התיק: כאן מופיעים החפצים שנאספו -->
+          <div class="bag-window">
+            <div id="bagItems" class="bag-items"></div>
+            <p id="bagEmpty" class="bag-empty">התיק ריק...</p>
+          </div>
+        </div>
+
+        <p id="bagCount" class="paper bag-count" aria-live="polite"></p>
+
+        <button id="goButton" class="paper btn btn-go" type="button">יוצאת למבחן!</button>
+
+        <div id="result" class="paper result" role="status" aria-live="polite" hidden></div>
+        <button id="retryButton" class="paper btn btn-retry" type="button" hidden>לנסות שוב</button>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
